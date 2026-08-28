@@ -1,4 +1,4 @@
-# pe-be-template-mcp
+# be-template-mcp
 
 백엔드 프로젝트 초기 세팅용 **MCP 서버**입니다.
 AI 에이전트(Claude Code, Cursor 등)가 이 MCP를 호출하면 **사용자에게 직접 기술 스택을 물어보고**, 선택된 스택으로 실행 가능한 백엔드 프로젝트를 통째로 생성합니다.
@@ -29,7 +29,7 @@ AI가 scaffold 호출 → 23~30개 파일 생성 → 바로 `bun install && bun 
 터미널에서 한 줄:
 
 ```bash
-claude mcp add pe-be-template -- npx -y pe-be-template-mcp
+claude mcp add be-template -- npx -y be-template-mcp
 ```
 
 또는 프로젝트 루트에 `.mcp.json`:
@@ -37,9 +37,9 @@ claude mcp add pe-be-template -- npx -y pe-be-template-mcp
 ```json
 {
   "mcpServers": {
-    "pe-be-template": {
+    "be-template": {
       "command": "npx",
-      "args": ["-y", "pe-be-template-mcp"]
+      "args": ["-y", "be-template-mcp"]
     }
   }
 }
@@ -52,9 +52,9 @@ claude mcp add pe-be-template -- npx -y pe-be-template-mcp
 ```json
 {
   "mcpServers": {
-    "pe-be-template": {
+    "be-template": {
       "command": "npx",
-      "args": ["-y", "pe-be-template-mcp"]
+      "args": ["-y", "be-template-mcp"]
     }
   }
 }
@@ -67,10 +67,10 @@ claude mcp add pe-be-template -- npx -y pe-be-template-mcp
 ```json
 {
   "servers": {
-    "pe-be-template": {
+    "be-template": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "pe-be-template-mcp"]
+      "args": ["-y", "be-template-mcp"]
     }
   }
 }
@@ -83,9 +83,9 @@ claude mcp add pe-be-template -- npx -y pe-be-template-mcp
 ```json
 {
   "mcpServers": {
-    "pe-be-template": {
+    "be-template": {
       "command": "npx",
-      "args": ["-y", "pe-be-template-mcp"]
+      "args": ["-y", "be-template-mcp"]
     }
   }
 }
@@ -96,9 +96,9 @@ claude mcp add pe-be-template -- npx -y pe-be-template-mcp
 `~/.codex/config.toml`:
 
 ```toml
-[mcp_servers.pe-be-template]
+[mcp_servers.be-template]
 command = "npx"
-args = ["-y", "pe-be-template-mcp"]
+args = ["-y", "be-template-mcp"]
 ```
 
 ### Zed
@@ -108,10 +108,10 @@ args = ["-y", "pe-be-template-mcp"]
 ```json
 {
   "context_servers": {
-    "pe-be-template": {
+    "be-template": {
       "source": "custom",
       "command": "npx",
-      "args": ["-y", "pe-be-template-mcp"]
+      "args": ["-y", "be-template-mcp"]
     }
   }
 }
@@ -122,15 +122,15 @@ args = ["-y", "pe-be-template-mcp"]
 ```json
 {
   "mcpServers": {
-    "pe-be-template": {
+    "be-template": {
       "command": "cmd",
-      "args": ["/c", "npx", "-y", "pe-be-template-mcp"]
+      "args": ["/c", "npx", "-y", "be-template-mcp"]
     }
   }
 }
 ```
 
-설치 후 에디터를 재시작하고, `pe-be-template` 서버가 연결됐는지 확인하세요.
+설치 후 에디터를 재시작하고, `be-template` 서버가 연결됐는지 확인하세요.
 (Claude Code: `/mcp`)
 
 ---

@@ -43,7 +43,7 @@ const init = await rpc("initialize", {
   capabilities: {},
   clientInfo: { name: "smoke", version: "0" },
 });
-assert.equal(init.result.serverInfo.name, "pe-be-template");
+assert.equal(init.result.serverInfo.name, "be-template");
 child.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
 
 const tools = await rpc("tools/list", {});

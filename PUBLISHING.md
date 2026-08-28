@@ -1,6 +1,6 @@
 # npm 배포 가이드
 
-`pe-be-template-mcp` 를 npm에 올리고 유지하는 방법. 처음이면 위에서부터 순서대로 따라가면 됩니다.
+`be-template-mcp` 를 npm에 올리고 유지하는 방법. 처음이면 위에서부터 순서대로 따라가면 됩니다.
 
 ---
 
@@ -24,7 +24,7 @@ npm whoami         # 계정명이 찍히면 성공
 npm 이름은 **선착순**입니다. 먼저 비어있는지 확인:
 
 ```bash
-npm view pe-be-template-mcp
+npm view be-template-mcp
 # → 404 가 나오면 사용 가능
 ```
 
@@ -35,7 +35,7 @@ npm view pe-be-template-mcp
 { "name": "my-be-template-mcp" }
 
 // B. 스코프 패키지 (내 계정/조직 네임스페이스, 이름 충돌 없음)
-{ "name": "@tavian/pe-be-template-mcp" }
+{ "name": "@tavian/be-template-mcp" }
 ```
 
 > 스코프 패키지는 **기본이 private** 입니다. 무료 계정은 반드시
@@ -49,14 +49,14 @@ npm view pe-be-template-mcp
 
 ```jsonc
 {
-  "name": "pe-be-template-mcp",
+  "name": "be-template-mcp",
   "version": "0.1.0",              // 배포할 때마다 반드시 올라가야 함
   "description": "...",            // npm 검색 결과에 노출
   "keywords": ["mcp", "backend"],  // 검색 유입
   "license": "MIT",
   "type": "module",
 
-  "bin": { "pe-be-template-mcp": "dist/index.js" }, // npx로 실행되는 진입점
+  "bin": { "be-template-mcp": "dist/index.js" }, // npx로 실행되는 진입점
   "main": "dist/index.js",
 
   "files": ["dist", "README.md", "PUBLISHING.md"],  // 이것만 패키지에 포함
@@ -75,7 +75,7 @@ npm view pe-be-template-mcp
 
 체크포인트 3개:
 
-1. **`bin`** — 이게 있어야 `npx -y pe-be-template-mcp` 가 동작합니다.
+1. **`bin`** — 이게 있어야 `npx -y be-template-mcp` 가 동작합니다.
 2. **`dist/index.js` 첫 줄에 `#!/usr/bin/env node`** — 없으면 실행 시 셸이 JS를 셸 스크립트로 해석해서 깨집니다. (`src/index.ts` 맨 위에 이미 있음)
 3. **`files`** — 화이트리스트입니다. `src/`, `node_modules/`, 테스트는 자동 제외.
 
@@ -96,13 +96,13 @@ npm pack --dry-run      # 실제로 어떤 파일이 올라가는지 눈으로 �
 npm publish --access public
 ```
 
-끝. 1~2분 뒤 `https://www.npmjs.com/package/pe-be-template-mcp` 에서 확인됩니다.
+끝. 1~2분 뒤 `https://www.npmjs.com/package/be-template-mcp` 에서 확인됩니다.
 
 ### 진짜 올리기 전에 한 번 테스트하고 싶다면
 
 ```bash
-npm pack                                  # pe-be-template-mcp-0.1.0.tgz 생성
-npx ./pe-be-template-mcp-0.1.0.tgz        # 로컬 tarball로 실행 테스트
+npm pack                                  # be-template-mcp-0.1.0.tgz 생성
+npx ./be-template-mcp-0.1.0.tgz           # 로컬 tarball로 실행 테스트
 npx @modelcontextprotocol/inspector node dist/index.js   # 도구 직접 호출
 ```
 
@@ -110,8 +110,8 @@ npx @modelcontextprotocol/inspector node dist/index.js   # 도구 직접 호출
 
 ```bash
 npm publish --access public --tag next
-npx pe-be-template-mcp@next
-npm dist-tag add pe-be-template-mcp@0.2.0 latest   # 검증 끝나면 latest로 승격
+npx be-template-mcp@next
+npm dist-tag add be-template-mcp@0.2.0 latest   # 검증 끝나면 latest로 승격
 ```
 
 ---
@@ -201,10 +201,10 @@ git push --follow-tags # → Actions가 자동 배포
 
 | 상황 | 대처 |
 | --- | --- |
-| 잘못 올림 (72시간 이내) | `npm unpublish pe-be-template-mcp@0.1.1` |
-| 72시간 지남 | unpublish 불가. `npm deprecate pe-be-template-mcp@0.1.1 "쓰지 마세요, 0.1.2 쓰세요"` 후 새 버전 배포 |
+| 잘못 올림 (72시간 이내) | `npm unpublish be-template-mcp@0.1.1` |
+| 72시간 지남 | unpublish 불가. `npm deprecate be-template-mcp@0.1.1 "쓰지 마세요, 0.1.2 쓰세요"` 후 새 버전 배포 |
 | 비밀키를 실수로 포함 | **즉시 해당 키를 폐기/재발급**. unpublish는 이미 받아간 사람에겐 소용 없음 |
-| `latest` 를 잘못 지정 | `npm dist-tag add pe-be-template-mcp@0.1.0 latest` |
+| `latest` 를 잘못 지정 | `npm dist-tag add be-template-mcp@0.1.0 latest` |
 
 ---
 

@@ -1,5 +1,5 @@
 {
-  "name": "pe-be-template-mcp",
+  "name": "be-template-mcp",
   "version": "0.1.0",
   "description": "MCP server that scaffolds a production-ready backend from an opinionated modern stack (default) or an interactively chosen custom stack.",
   "type": "module",
@@ -15,7 +15,7 @@
     "drizzle"
   ],
   "bin": {
-    "pe-be-template-mcp": "dist/index.js"
+    "be-template-mcp": "dist/index.js"
   },
   "main": "dist/index.js",
   "files": [

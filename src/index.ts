@@ -12,7 +12,7 @@ import { buildFiles } from "./templates.js";
 const VERSION = "0.1.0";
 
 const server = new McpServer(
-  { name: "pe-be-template", version: VERSION },
+  { name: "be-template", version: VERSION },
   {
     instructions:
       "Backend project scaffolding. Always call `start_setup` FIRST - it asks the human " +
