@@ -1,6 +1,6 @@
 {
   "name": "be-template-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server that scaffolds a production-ready backend from an opinionated modern stack (default) or an interactively chosen custom stack.",
   "type": "module",
   "license": "MIT",
